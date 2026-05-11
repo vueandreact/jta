@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>给你的一封信</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            background: #fff5f8;
+            font-family: "Microsoft Yahei", sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .love-letter {
+            width: 90%;
+            max-width: 600px;
+            background: white;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(255, 182, 193, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+        h1 {
+            color: #e94560;
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+        .content {
+            color: # 0444;
+            line-height: 2;
+            font-size: 18px;
+        }
+        .heart-box {
+            text-align: center;
+            margin: 30px 0 15px;
+        }
+
+        #heart {
+
+            width: 50px;
+            height: 50px;
+            background: #e94560;
+            transform: rotate(-45deg);
+            display: inline-block;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        #heart:before,
+
+        #heart:after {
+
+            content: '';
+            width: 50px;
+            height: 50px;
+            background: #e94560;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        #heart:before {
+
+            top: -25px;
+            left: 0;
+        }
+
+        #heart:after {
+
+            left: 25px;
+            top: 0;
+        }
+
+        #heart:hover {
+
+            transform: rotate(-45deg) scale(1.1);
+        }
+        .petal {
+            position: absolute;
+            pointer-events: none;
+            background: #ffb6c1;
+            border-radius: 0 50%;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        .signature {
+            text-align: right;
+            margin-top: 30px;
+            color: # 0666;
+        }
+    </style>
+</head>
+<body>
+    <div class="love-letter">
+        <h1>生日快乐，我的哥哥</h1>
+        <div class="content">
+            <p>第一次遇见你的时候，我没有想过你会变得这么重要。</p >
+            <p>我开始期待，每一次和你聊天，每一次和你见面，每一次和你吃饭对我来说都弥足珍贵。</p >
+            <p>现在，我真的好爱好爱你。未来的路，我想和你一起走下去。</p >
+            <p>这是我陪你过的第一个生日，以后的每一个生日，我都想陪你一起。</p >
+            <p>我爱你呀，天傲宝宝。</p >
+            <div class="heart-box">
+                <div id="heart"></div>
+                <p style="margin-top:15px;color:#e94560">点击我的心，看看我给你的心跳</p >
+            </div>
+            <div class="signature">
+                你的小可爱<br>
+                <span id="date"></span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 填充日期
+        document.getElementById('date').innerText = new Date().toLocaleDateString();
+        
+        // 点击爱心生成樱花飘落特效
+        const heart = document.getElementById('heart');
+        heart.addEventListener('click', () => {
+            createPetals(30);
+        });
+
+        function createPetals(num) {
+            for(let i=0; i<num; i++) {
+                const petal = document.createElement('div');
+                petal.classList.add('petal');
+                
+                // 随机位置、大小、下落速度
+                const size = Math.random() * 10 + 5;
+                const left = Math.random() * window.innerWidth;
+                const duration = Math.random() * 5 + 3;
+                petal.style.width = size + 'px';
+                petal.style.height = size + 'px';
+                petal.style.left = left + 'px';
+                petal.style.top = '-10px';
+                petal.style.animationDuration = duration + 's';
+                document.body.appendChild(petal);
+
+                // 动画结束删除元素
+                setTimeout(() => {
+                    petal.remove();
+                }, duration * 1000);
+            }
+        }
+    </script>
+</body>
+</html>
